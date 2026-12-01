@@ -112,9 +112,121 @@
   .notice { border-left: 5px solid var(--ember); background: #fff; padding: 14px 18px; margin: 16px 0; }
   .notice code { background: var(--paper); padding: 1px 6px; border-radius: 3px; }
 
-  footer { padding: 48px 0 64px; color: var(--muted); font-size: 0.9rem; }
+  footer.wrap { padding: 40px 24px 64px; color: #EAF4FF; font-size: 0.95rem; text-align: center; font-style: italic; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+
+  /* ================================================================ *
+   *  Island / fire / whale theme
+   * ================================================================ */
+  body {
+    background: linear-gradient(180deg, #2A7CC6 0%, #1A5A9E 55%, #123F75 100%) fixed;
+  }
+  /* Drifting wave lines behind the whole page */
+  body::before {
+    content: ""; position: fixed; top: 0; bottom: 0; left: -240px; right: 0; z-index: -1; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='70' viewBox='0 0 240 70'%3E%3Cpath d='M0 35 Q30 23 60 35 T120 35 T180 35 T240 35' fill='none' stroke='%2378C1F0' stroke-width='4' opacity='.35'/%3E%3C/svg%3E") repeat;
+    background-size: 240px 70px;
+    animation: drift 26s linear infinite;
+  }
+  @keyframes drift { to { transform: translateX(240px); } }
+
+  /* Light content panel floating on the ocean */
+  .panel {
+    position: relative; z-index: 1;
+    background: rgba(236, 241, 237, 0.97);
+    border-radius: 16px; padding: 8px 36px 40px; margin-top: -48px;
+    box-shadow: 0 24px 60px rgba(6, 30, 60, 0.4), 0 0 0 4px rgba(255, 201, 60, 0.55);
+  }
+
+  /* Hero */
+  .panel > #standings { border-top: 0; margin-top: 8px; }
+  .hero { position: relative; z-index: 0; overflow: hidden; min-height: 470px; padding: 40px 0 0; }
+  .masthead { position: relative; z-index: 1; }
+  h1 {
+    display: inline-block; color: #fff; background: var(--ink);
+    padding: 0.14em 0.32em 0.2em; border-radius: 14px;
+    box-shadow: 0 0 0 5px #2F7A4A, 0 0 0 9px #FFC93C, 0 14px 30px rgba(0,0,0,.3);
+  }
+  h1 .num { color: #FFC93C; }
+  .through {
+    background: rgba(236, 241, 237, 0.94); color: var(--ink);
+    padding: 10px 14px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  }
+
+  .scene { position: absolute; inset: 0; pointer-events: none; }
+  .sky { position: absolute; inset: 0 0 170px 0; background: linear-gradient(180deg, #E8661C 0%, #F2852B 45%, #F8A945 80%, #FCC560 100%); }
+  .sun {
+    position: absolute; right: 7%; top: 34px; width: 96px; height: 96px; border-radius: 50%;
+    background: radial-gradient(circle, #FFF6C4 0%, #FFD447 55%, #FFB02E 100%);
+    box-shadow: 0 0 50px 18px rgba(255, 212, 71, 0.55);
+    animation: sunpulse 6s ease-in-out infinite;
+  }
+  @keyframes sunpulse { 50% { box-shadow: 0 0 70px 30px rgba(255, 212, 71, 0.7); transform: scale(1.04); } }
+
+  .island { position: absolute; right: 3%; bottom: 164px; width: min(540px, 60vw); height: auto; }
+
+  /* Torches */
+  .flame, .ember, .drip { transform-box: fill-box; }
+  .flame { transform-origin: 50% 100%; animation: flicker 1.5s ease-in-out infinite; }
+  .flame.inner { animation-duration: 1.1s; animation-delay: -0.3s; }
+  .t2 .flame { animation-delay: -0.8s; }
+  .t2 .flame.inner { animation-delay: -0.5s; }
+  @keyframes flicker {
+    0%, 100% { transform: scale(1, 1) skewX(0deg); }
+    18% { transform: scale(0.93, 1.09) skewX(-4deg); }
+    37% { transform: scale(1.05, 0.94) skewX(3deg); }
+    58% { transform: scale(0.96, 1.12) skewX(-2deg); }
+    79% { transform: scale(1.03, 0.97) skewX(4deg); }
+  }
+  .glow { animation: glow 1.8s ease-in-out infinite; }
+  .t2 .glow { animation-delay: -0.9s; }
+  @keyframes glow { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.8; } }
+  .ember { animation: rise 2.4s linear infinite; }
+  .ember.e2 { animation-duration: 3.1s; animation-delay: -1.2s; }
+  .t2 .ember { animation-delay: -1.6s; }
+  @keyframes rise {
+    0% { transform: translate(0, 0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translate(7px, -46px); opacity: 0; }
+  }
+
+  /* Ocean */
+  .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; overflow: hidden; background: linear-gradient(180deg, #2E86D1 0%, #1F6BB6 60%, #1A5A9E 100%); }
+  .waves {
+    position: absolute; left: -240px; right: 0; height: 24px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' viewBox='0 0 240 24'%3E%3Cpath d='M0 12 Q30 2 60 12 T120 12 T180 12 T240 12' fill='none' stroke='%2378C1F0' stroke-width='5'/%3E%3C/svg%3E") repeat-x;
+    background-size: 240px 24px;
+    animation: drift 11s linear infinite;
+  }
+  .w1 { top: 10px; animation-duration: 15s; opacity: 0.8; }
+  .w2 { top: 46px; animation-duration: 10s; animation-direction: reverse; }
+  .w4 { bottom: 0; animation-duration: 8s; animation-direction: reverse; opacity: 0.7; }
+  .band {
+    position: absolute; left: -240px; right: 0; bottom: 24px; height: 28px; z-index: 2;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 8 Q30 0 60 8 T120 8 T180 8 T240 8 V20 Q210 28 180 20 T120 20 T60 20 T0 20 Z' fill='%234FA3E6'/%3E%3C/svg%3E") repeat-x;
+    background-size: 240px 28px;
+    animation: drift 9s linear infinite;
+  }
+
+  /* Whale tail rises and dips below the band of water */
+  .whale { position: absolute; left: 9%; bottom: 38px; width: 130px; height: 116px; overflow: hidden; z-index: 1; }
+  .tail { display: block; width: 130px; height: 116px; transform-origin: 50% 100%; animation: breach 9s ease-in-out infinite; }
+  @keyframes breach {
+    0%, 100% { transform: translateY(100px) rotate(-6deg); }
+    40%, 62% { transform: translateY(4px) rotate(3deg); }
+  }
+  .drip { animation: drip 1.6s ease-in infinite; }
+  .drip.d2 { animation-delay: -0.8s; }
+  @keyframes drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(70px); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    body::before, .scene * { animation: none !important; }
+  }
 
   @media (max-width: 760px) {
+    .panel { margin-left: 8px; margin-right: 8px; padding: 4px 18px 32px; border-radius: 12px; }
+    .hero { min-height: 430px; }
+    .whale { left: 4%; }
+    .sun { width: 70px; height: 70px; }
     .grid { grid-template-columns: 1fr; }
     .lb-head { display: none; }
     .lb-row { grid-template-columns: 1.8rem 1fr 4rem; grid-template-areas: "rank name total" "bar bar bar"; row-gap: 8px; }
@@ -125,16 +237,79 @@
 </head>
 <body>
 
-<header>
+<header class="hero">
+  <!-- Decorative scene: sky, sun, island with torches, ocean with a whale tail -->
+  <div class="scene" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="sun"></div>
+
+    <svg class="island" viewBox="0 0 600 220" preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <!-- mountain -->
+      <path fill="#2E6B45" d="M40 220 C110 190 150 150 200 130 C240 115 255 70 290 45 C310 30 330 34 345 55 C370 90 395 105 425 112 C455 118 470 96 495 104 C530 116 560 170 600 220 Z"/>
+      <path fill="#285E3D" d="M290 45 C310 30 330 34 345 55 C335 62 322 58 312 66 C300 60 296 52 290 45 Z" opacity=".6"/>
+      <!-- foreground jungle -->
+      <path fill="#1B4430" d="M0 220 C70 200 130 196 190 200 C250 204 290 186 340 190 C400 195 440 205 500 200 C540 197 570 206 600 220 Z"/>
+      <!-- palm tree -->
+      <path d="M470 204 C468 172 474 146 490 122" fill="none" stroke="#1B3A28" stroke-width="7" stroke-linecap="round"/>
+      <g fill="#1B4430">
+        <path d="M490 122 C472 106 446 106 428 120 C450 112 470 116 490 126 Z"/>
+        <path d="M490 122 C506 104 532 102 552 116 C530 110 510 116 490 126 Z"/>
+        <path d="M490 122 C480 100 486 84 500 74 C494 92 496 106 492 124 Z"/>
+        <path d="M490 122 C470 124 456 138 452 156 C464 140 476 132 492 126 Z"/>
+        <path d="M490 122 C510 124 526 138 530 156 C518 140 506 132 490 126 Z"/>
+      </g>
+
+      <!-- torch 1 -->
+      <g class="torch">
+        <circle class="glow" cx="150" cy="122" r="30" fill="#FFB347" filter="url(#soft)"/>
+        <rect x="147" y="140" width="6" height="64" rx="2" fill="#5A3A1E"/>
+        <path d="M138 136 H162 L157 146 H143 Z" fill="#3E2814"/>
+        <path class="flame" fill="#F2651D" d="M150 138 C136 130 136 114 143 104 C145 112 149 114 150 107 C152 98 148 92 151 82 C163 96 168 116 161 130 C158 135 155 138 150 138 Z"/>
+        <path class="flame inner" fill="#FFD24A" d="M150 138 C143 133 143 124 147 118 C148 123 151 123 151 118 C152 113 151 110 153 105 C158 114 160 126 156 133 C154 136 152 138 150 138 Z"/>
+        <circle class="ember" cx="150" cy="96" r="2" fill="#FFC93C"/>
+        <circle class="ember e2" cx="154" cy="100" r="1.6" fill="#FF8A2B"/>
+      </g>
+
+      <!-- torch 2 -->
+      <g class="torch t2" transform="translate(-120 0)">
+        <circle class="glow" cx="380" cy="122" r="30" fill="#FFB347" filter="url(#soft)"/>
+        <rect x="377" y="140" width="6" height="64" rx="2" fill="#5A3A1E"/>
+        <path d="M368 136 H392 L387 146 H373 Z" fill="#3E2814"/>
+        <path class="flame" fill="#F2651D" d="M380 138 C366 130 366 114 373 104 C375 112 379 114 380 107 C382 98 378 92 381 82 C393 96 398 116 391 130 C388 135 385 138 380 138 Z"/>
+        <path class="flame inner" fill="#FFD24A" d="M380 138 C373 133 373 124 377 118 C378 123 381 123 381 118 C382 113 381 110 383 105 C388 114 390 126 386 133 C384 136 382 138 380 138 Z"/>
+        <circle class="ember" cx="380" cy="96" r="2" fill="#FFC93C"/>
+        <circle class="ember e2" cx="376" cy="100" r="1.6" fill="#FF8A2B"/>
+      </g>
+    </svg>
+
+    <div class="sea">
+      <div class="waves w1"></div>
+      <div class="waves w2"></div>
+      <div class="whale">
+        <svg class="tail" viewBox="0 0 200 180">
+          <path fill="#123A5E" d="M100 180 C97 150 94 125 97 104 C74 96 44 78 14 44 C40 54 64 58 82 66 C90 70 95 74 99 80 C103 74 108 70 116 66 C134 58 160 54 186 44 C156 78 126 96 103 104 C106 125 103 150 100 180 Z"/>
+          <path fill="#24557F" d="M99 80 C103 74 108 70 116 66 C134 58 160 54 186 44 C160 62 130 70 104 92 Z" opacity=".7"/>
+          <circle class="drip" cx="18" cy="50" r="3" fill="#BFE3FA"/>
+          <circle class="drip d2" cx="182" cy="50" r="3" fill="#BFE3FA"/>
+        </svg>
+      </div>
+      <div class="band"></div>
+      <div class="waves w4"></div>
+    </div>
+  </div>
+
   <div class="wrap masthead">
-    <h1>Survivor 51<br>Fantasy League</h1>
+    <h1>Survivor <span class="num">51</span><br>Fantasy League</h1>
     <label class="through">Standings through
       <select id="through" aria-label="Show standings through episode"></select>
     </label>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap panel">
   <div id="notices"></div>
 
   <section id="standings">
